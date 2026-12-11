@@ -11,7 +11,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit -R 5thlayer/beltworks <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close -R 5thlayer/beltworks <number> --comment "..."`
 
-Always pass `-R 5thlayer/beltworks`. `origin` is this repo and is `gh`'s default, but `upstream` is `Rearth/SimpleBelts`, where issues are never filed. The flag keeps every command pinned whatever the default.
+Always pass `-R 5thlayer/beltworks`, so every command stays pinned to this repo whatever `gh`'s default. Beltworks no longer tracks Simple Conveyor Belts (5thlayer/home#3), and issues are never filed there.
 
 ## Pull requests as a triage surface
 
