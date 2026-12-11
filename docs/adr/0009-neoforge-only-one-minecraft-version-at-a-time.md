@@ -16,3 +16,5 @@ The Mod runs on NeoForge and nothing else. Fabric does not come back, and ADR 00
 - `mods.toml` declares the exact Minecraft patch and drops the `architectury` dependency. The Pack drops Architectury API unless another mod needs it.
 - The readme's "both Fabric and NeoForge" claim and its Architectury and Fabric API dependencies go.
 - While the Mod is `0.x`, moving to a new Minecraft version bumps the minor version: a move breaks the saves and packs of the version left behind, a breaking change under libworks' ADR 0001 (<https://github.com/5thlayer/libworks/blob/main/docs/adr/0001-below-1-0-an-addition-bumps-the-patch.md>), which sets the Mod's version bumps.
+
+_Superseded on its one-version rule by FactoryWorks ADR-0132 (<https://github.com/5thlayer/home/blob/main/factoryworks/docs/adr/0132-an-older-minecraft-version-is-a-maintained-line.md>): an older Minecraft version is kept as a maintained Line on an `mc/<version>` branch and takes backported fixes. The NeoForge-only rule stands._
