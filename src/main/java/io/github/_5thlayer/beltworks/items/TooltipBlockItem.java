@@ -5,7 +5,6 @@
 package io.github._5thlayer.beltworks.items;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -25,7 +24,7 @@ public class TooltipBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag type) {
         
-        var showExtra = Minecraft.getInstance().hasControlDown();
+        var showExtra = type.hasControlDown();
         if (showExtra) {
             var langKey = stack.getItem().getDescriptionId();
             tooltip.accept(Component.translatable(langKey + ".tooltip").withStyle(ChatFormatting.GRAY));
