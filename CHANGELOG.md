@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Breaking**: Beltworks requires Groundworks 0.8.0 or later, below 0.9. With it, a stretch of belts starts with a key of its own, **Stretch**, `N` by default, instead of a sneak-click: press it at a block to start, again to add an anchor, and in the air to clear the stretch; a click lays it as before. With no stretch started, a sneak-click now places one tile, as vanilla does. The belt tooltips name the key as you have it bound, and the gallery's Stretches sign names `N` (5thlayer/groundworks#89).
+
 ## 0.5.10
 
 - A loader whose source pauses while items are still on its line loads again at the line's start, instead of right behind the last item down the line, so the line no longer fills backwards from its end.
