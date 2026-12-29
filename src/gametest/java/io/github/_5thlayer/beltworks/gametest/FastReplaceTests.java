@@ -73,14 +73,14 @@ final class FastReplaceTests {
         tests.test("a_feeder_replace_keeps_the_old_feeders_reach_and_the_held_stack_its_own", 20, FastReplaceTests::keepsAFeedersReach);
         tests.test("a_feeder_replace_keeps_the_old_feeders_tail_turn", 20, FastReplaceTests::keepsAFeedersTailTurn);
         tests.test("a_feeder_replace_with_an_entity_in_its_way_is_refused", 20, FastReplaceTests::entityInAFeeder);
-        tests.test("a_sneak_click_with_another_tier_on_a_tile_replaces_nothing", 20,
-                helper -> sneakReplacesNothing(helper, tile(BeltTier.BELT), BlockContent.tileFor(BeltTier.IMPROVED), false));
+        tests.test("a_sneak_click_with_another_tier_on_a_tile_places_beside", 20,
+                helper -> sneakPlacesBeside(helper, tile(BeltTier.BELT), BlockContent.tileFor(BeltTier.IMPROVED)));
         tests.test("a_sneak_click_with_another_tier_on_a_splitter_places_beside", 20,
-                helper -> sneakReplacesNothing(helper, half(BeltTier.BELT, SplitterBlock.Side.LEFT), BlockContent.splitterFor(BeltTier.IMPROVED), true));
+                helper -> sneakPlacesBeside(helper, half(BeltTier.BELT, SplitterBlock.Side.LEFT), BlockContent.splitterFor(BeltTier.IMPROVED)));
         tests.test("a_sneak_click_with_another_tier_on_a_loader_places_beside", 20,
-                helper -> sneakReplacesNothing(helper, facing(BlockContent.loaderFor(BeltTier.IMPROVED)), BlockContent.loaderFor(BeltTier.EXPRESS), true));
+                helper -> sneakPlacesBeside(helper, facing(BlockContent.loaderFor(BeltTier.IMPROVED)), BlockContent.loaderFor(BeltTier.EXPRESS)));
         tests.test("a_sneak_click_with_another_tier_on_a_feeder_places_beside", 20,
-                helper -> sneakReplacesNothing(helper, facing(BlockContent.feederFor(BeltTier.BELT)), BlockContent.feederFor(BeltTier.IMPROVED), true));
+                helper -> sneakPlacesBeside(helper, facing(BlockContent.feederFor(BeltTier.BELT)), BlockContent.feederFor(BeltTier.IMPROVED)));
         tests.test("a_replace_with_no_room_for_the_handed_back_block_is_refused_and_changes_nothing", 20, FastReplaceTests::noRoom);
         tests.test("a_click_on_a_tile_of_another_tier_with_a_stretch_start_stored_lays_the_stretch", 20, FastReplaceTests::stretchWins);
         tests.test("a_splitter_over_a_tile_line_names_the_tiles_it_takes_as_replaced", 20, FastReplaceTests::splitterOverTiles);
@@ -249,14 +249,14 @@ final class FastReplaceTests {
         helper.succeed();
     }
 
-    // A sneak-click places beside, as vanilla's does, except a tile's, which stores a stretch's start.
-    private static void sneakReplacesNothing(GameTestHelper helper, BlockState old, Block held, boolean placesAbove) {
+    // A sneak-click places beside, as vanilla's does, a tile's too while the player has the Stretch off, as every player does until they press its key.
+    private static void sneakPlacesBeside(GameTestHelper helper, BlockState old, Block held) {
         helper.setBlock(AIMED, old);
         var player = holding(helper, held, 2);
         click(helper, player, AIMED, true);
         expect(helper, AIMED, old);
         if (count(player, old.getBlock().asItem()) != 0) helper.fail("a sneak-click handed back " + old.getBlock().asItem(), AIMED);
-        if (placesAbove && !helper.getBlockState(AIMED.above()).is(held)) {
+        if (!helper.getBlockState(AIMED.above()).is(held)) {
             helper.fail("a sneak-click left " + helper.getBlockState(AIMED.above()) + " beside, not " + held, AIMED.above());
         }
         helper.succeed();

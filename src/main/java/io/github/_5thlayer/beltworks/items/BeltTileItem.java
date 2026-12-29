@@ -31,6 +31,12 @@ public class BeltTileItem extends TooltipBlockItem implements PlansPlacement {
         super(block, settings);
     }
 
+    /** The key that switches the Stretch on, as the player has it bound: nothing stretches until it is pressed (Groundworks ADR 0015). */
+    @Override
+    protected Object[] tooltipArguments() {
+        return new Object[] {Component.keybind("key.groundworks.toggle_stretch")};
+    }
+
     @Override
     public InteractionResult place(BlockPlaceContext context) {
         var single = single(context);

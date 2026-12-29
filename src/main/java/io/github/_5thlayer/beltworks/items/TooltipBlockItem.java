@@ -28,11 +28,16 @@ public class TooltipBlockItem extends BlockItem {
         var showExtra = Minecraft.getInstance().hasControlDown();
         if (showExtra) {
             var langKey = stack.getItem().getDescriptionId();
-            tooltip.accept(Component.translatable(langKey + ".tooltip").withStyle(ChatFormatting.GRAY));
+            tooltip.accept(Component.translatable(langKey + ".tooltip", tooltipArguments()).withStyle(ChatFormatting.GRAY));
         } else {
             tooltip.accept(Component.translatable("message.beltworks.show_extra").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
         
         super.appendHoverText(stack, context, display, tooltip, type);
+    }
+
+    /** What the item's tooltip text takes for its {@code %s}, in order: nothing unless the item says. */
+    protected Object[] tooltipArguments() {
+        return new Object[0];
     }
 }

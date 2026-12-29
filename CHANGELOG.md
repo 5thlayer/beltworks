@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Breaking**: Beltworks requires Groundworks 0.8.0 or later, below 0.9. With it, stretching belts is off until you press **Toggle Stretch**, `N` by default; while it is off, a sneak-click places one tile, as vanilla does. Your choice is remembered across worlds and servers. The belt tooltips name the key as you have it bound, and the gallery's Stretches sign names `N` (5thlayer/groundworks#89).
+
 ## 0.5.10
 
 - A loader whose source pauses while items are still on its line loads again at the line's start, instead of right behind the last item down the line, so the line no longer fills backwards from its end.

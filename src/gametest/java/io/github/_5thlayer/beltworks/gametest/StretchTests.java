@@ -8,6 +8,7 @@ import io.github._5thlayer.groundworks.PlacementPlan;
 import io.github._5thlayer.groundworks.Placements;
 import io.github._5thlayer.groundworks.Raise;
 import io.github._5thlayer.groundworks.Refusal;
+import io.github._5thlayer.groundworks.StretchToggle;
 import io.github._5thlayer.groundworks.Stretches;
 
 import java.util.HashMap;
@@ -601,9 +602,10 @@ final class StretchTests {
         return started(helper, look, START);
     }
 
-    /** A survival player on the stretch's line holding tier-1 tiles, who has sneak-clicked a start at {@code start} looking {@code look}. */
+    /** A survival player on the stretch's line holding tier-1 tiles, who has the Stretch on and has sneak-clicked a start at {@code start} looking {@code look}. */
     static ListeningPlayer started(GameTestHelper helper, Direction look, BlockPos start) {
         var player = new ListeningPlayer(helper, new BlockPos(0, 1, start.getZ()));
+        StretchToggle.set(player, true);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemContent.tileFor(BeltTier.BELT), TILES));
         player.setYRot(look.toYRot());
         click(helper, player, start, true);

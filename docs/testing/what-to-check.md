@@ -2,6 +2,8 @@
 
 What the unit and game tests cannot see: how a change looks and feels in a running client. Launch with the `skillworks:quicklaunch` skill, which opens the latest save and refuses while a client is already open, try each check, and add the checks a change brings.
 
+Every stretch on this page needs the **Stretch Toggle** on: press `N` until it says "Stretch on".
+
 ## A belt's underside (#57)
 
 The belt family wears slate, with tier colour its only accent. See **Tier colour** in `GLOSSARY.md`.
@@ -69,6 +71,9 @@ With nothing but Beltworks installed. See **Rotate** in `GLOSSARY.md`.
 
 With nothing but Beltworks installed. See **Stretch** in `GLOSSARY.md`.
 
+- Hold ctrl over a tile item of each tier: its tooltip names the key that switches the Stretch on. Rebind Toggle Stretch in Controls: the tooltip names the new key.
+- Switch the Stretch off and sneak-click a tile item on the ground: it places one tile, as the preview drew it, and starts no stretch.
+- Build the gallery's `stretch` scene: its sign, which names `N` first, fits its lines.
 - Sneak-click a tile item on the ground, press `G` once, and aim a few blocks ahead over flat ground. The preview draws a foot and a top right after the start, with the top's wedge under it, then level tiles one block up in mid-air. Click: what is laid, wedge included, is what the preview drew, and it charges one tile per tile, none for the wedge.
 - Press `G` twice and aim only three blocks ahead: the preview draws red and the click lays nothing. Aim further and it turns clear.
 - Lay a line across your path. Stretch at its height towards it and past: the preview goes round the line's end if it is short, and draws red if it runs wide. It never draws over the line.
