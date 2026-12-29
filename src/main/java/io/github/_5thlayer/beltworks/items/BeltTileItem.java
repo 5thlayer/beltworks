@@ -7,6 +7,7 @@ package io.github._5thlayer.beltworks.items;
 import io.github._5thlayer.groundworks.PlacementPlan;
 import io.github._5thlayer.groundworks.Placements;
 import io.github._5thlayer.groundworks.PlansPlacement;
+import io.github._5thlayer.groundworks.Stretches;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,7 @@ import java.util.Map;
 
 /**
  * The tile item (PlanetaryFactory #393). A click places one tile facing the look. It stretches too:
- * Groundworks runs the stretch, from the sneak-clicks to the preview, and {@link BeltLegs} builds its
+ * Groundworks runs the stretch, from its key to the preview, and {@link BeltLegs} builds its
  * legs (ADR 0011).
  */
 public class BeltTileItem extends TooltipBlockItem implements PlansPlacement {
@@ -31,10 +32,10 @@ public class BeltTileItem extends TooltipBlockItem implements PlansPlacement {
         super(block, settings);
     }
 
-    /** The key that switches the Stretch on, as the player has it bound: nothing stretches until it is pressed (Groundworks ADR 0015). */
+    /** The key that starts a stretch, as the player has it bound (Groundworks ADR 0015). */
     @Override
     protected Object[] tooltipArguments() {
-        return new Object[] {Component.keybind("key.groundworks.toggle_stretch")};
+        return new Object[] {Component.keybind(Stretches.KEY)};
     }
 
     @Override

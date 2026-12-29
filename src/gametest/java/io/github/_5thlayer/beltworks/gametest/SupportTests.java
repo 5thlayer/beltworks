@@ -152,7 +152,7 @@ final class SupportTests {
             throw helper.assertionException(end, "the stretch was planned as " + (plan == null ? "nothing" : plan.refusal()));
         }
         var supports = PlannedSupports.of(helper.getLevel(), plan.blocks(), Support.Setting.DEFAULT);
-        StretchTests.click(helper, player, end, false);
+        StretchTests.click(helper, player, end);
         var corner = helper.absolutePos(start.east(5).above());
         var last = helper.absolutePos(end.above());
         if (!supports.containsKey(corner) || !supports.containsKey(last)) {

@@ -2,8 +2,6 @@
 
 What the unit and game tests cannot see: how a change looks and feels in a running client. Launch with the `skillworks:quicklaunch` skill, which opens the latest save and refuses while a client is already open, try each check, and add the checks a change brings.
 
-Every stretch on this page needs the **Stretch Toggle** on: press `N` until it says "Stretch on".
-
 ## A belt's underside (#57)
 
 The belt family wears slate, with tier colour its only accent. See **Tier colour** in `GLOSSARY.md`.
@@ -41,7 +39,7 @@ A raised line shows a **support** where a builder would hold it up. See **Suppor
 Holding tiles or a splitter, before the click:
 
 - Aim a single tile out from the side of a pillar, over air: the preview draws its support, and the click leaves the same one. Aim it on the ground: none.
-- Sneak-click a start on the ground, press `G`, and aim a few blocks ahead and to the side, so the stretch turns in mid-air. The preview draws the supports the click leaves, see-through in the plan's white: at the top on its wedge, the corner, the last tile, and any straight tile the spacing falls on. Click: the laid supports stand where the preview drew them, and no more.
+- Press `N` at the ground with a tile item to start a stretch, press `G`, and aim a few blocks ahead and to the side, so the stretch turns in mid-air. The preview draws the supports the click leaves, see-through in the plan's white: at the top on its wedge, the corner, the last tile, and any straight tile the spacing falls on. Click: the laid supports stand where the preview drew them, and no more.
 - Aim the same stretch one block further: the last tile's support moves with the end, and the tile that was last loses its own, unless the spacing or a corner holds it.
 - Stretch a raised line out from the last tile of a raised line already laid: the laid tile's support stays drawn as it is until the click, and afterwards it goes if the tile is no longer its line's last. The preview draws only the planned pieces' supports, and the world's stay as they are.
 - Aim a stretch that gets refused, such as `G` twice aimed only three blocks ahead: its supports draw red with its tiles.
@@ -71,17 +69,17 @@ With nothing but Beltworks installed. See **Rotate** in `GLOSSARY.md`.
 
 With nothing but Beltworks installed. See **Stretch** in `GLOSSARY.md`.
 
-- Hold ctrl over a tile item of each tier: its tooltip names the key that switches the Stretch on. Rebind Toggle Stretch in Controls: the tooltip names the new key.
-- Switch the Stretch off and sneak-click a tile item on the ground: it places one tile, as the preview drew it, and starts no stretch.
-- Build the gallery's `stretch` scene: its sign, which names `N` first, fits its lines.
-- Sneak-click a tile item on the ground, press `G` once, and aim a few blocks ahead over flat ground. The preview draws a foot and a top right after the start, with the top's wedge under it, then level tiles one block up in mid-air. Click: what is laid, wedge included, is what the preview drew, and it charges one tile per tile, none for the wedge.
+- Hold ctrl over a tile item of each tier: its tooltip names the key that starts a stretch. Rebind Stretch in Controls: the tooltip names the new key.
+- Sneak-click a tile item on the ground with no stretch started: it places one tile, as the preview drew it, and starts none.
+- Build the gallery's `stretch` scene: its sign, which names `N`, fits its lines.
+- Press `N` at the ground with a tile item, press `G` once, and aim a few blocks ahead over flat ground. The preview draws a foot and a top right after the start, with the top's wedge under it, then level tiles one block up in mid-air. Click: what is laid, wedge included, is what the preview drew, and it charges one tile per tile, none for the wedge.
 - Press `G` twice and aim only three blocks ahead: the preview draws red and the click lays nothing. Aim further and it turns clear.
 - Lay a line across your path. Stretch at its height towards it and past: the preview goes round the line's end if it is short, and draws red if it runs wide. It never draws over the line.
-- Cross it: sneak-click a start, press `G`, sneak-click an anchor past the line, press `B`, and click further on. The line underneath still carries, and the new one runs over it.
+- Cross it: press `N` for a start, press `G`, press `N` for an anchor past the line, press `B`, and click further on. The line underneath still carries, and the new one runs over it.
 - Aim a stretch's end at a line's side: the stretch stops short of it and feeds its side.
-- Sneak-click an anchor, then aim to the side of it: the preview draws a corner at the anchor, as the click lays it.
+- Press `N` for an anchor, then aim to the side of it: the preview draws a corner at the anchor, as the click lays it.
 - From a start one block up, press `B` and aim at the column where the foot lands: the preview draws a top and a foot ending there, and the click lays them.
-- Sneak-click a start on the last tile of a line, looking across it, and stretch away: the tile turns into the stretch, and items on the line run on into it. Start on a tile in the middle of the line instead: the preview draws red and the click lays nothing.
+- Press `N` for a start on the last tile of a line, looking across it, and stretch away: the tile turns into the stretch, and items on the line run on into it. Start on a tile in the middle of the line instead: the preview draws red and the click lays nothing.
 
 ## A feeder's arm (#118, ADR 0018)
 

@@ -249,7 +249,7 @@ final class FastReplaceTests {
         helper.succeed();
     }
 
-    // A sneak-click places beside, as vanilla's does, a tile's too while the player has the Stretch off, as every player does until they press its key.
+    // A sneak-click places beside, as vanilla's does.
     private static void sneakPlacesBeside(GameTestHelper helper, BlockState old, Block held) {
         helper.setBlock(AIMED, old);
         var player = holding(helper, held, 2);

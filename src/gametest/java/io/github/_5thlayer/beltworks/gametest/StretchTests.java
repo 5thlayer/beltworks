@@ -8,7 +8,6 @@ import io.github._5thlayer.groundworks.PlacementPlan;
 import io.github._5thlayer.groundworks.Placements;
 import io.github._5thlayer.groundworks.Raise;
 import io.github._5thlayer.groundworks.Refusal;
-import io.github._5thlayer.groundworks.StretchToggle;
 import io.github._5thlayer.groundworks.Stretches;
 
 import java.util.HashMap;
@@ -46,10 +45,10 @@ import io.github._5thlayer.beltworks.model.TransportLine;
 
 /**
  * A stretch of belt tiles, run by Groundworks and built leg by leg by the Mod (ADR 0011, Groundworks
- * ADR 0004). Each test sneak-clicks a start, perhaps presses Raise or Lower and adds anchors, asks
- * the library for the plan of the next click, clicks, and holds the world and the inventory to the
- * plan. A stretch goes up or down only where Raise and Lower say, never following the ground, and a
- * line crossing it is gone round or refused, never cut.
+ * ADR 0004). Each test presses the Stretch's key for a start, perhaps presses Raise or Lower and adds
+ * anchors, asks the library for the plan of the next click, clicks, and holds the world and the
+ * inventory to the plan. A stretch goes up or down only where Raise and Lower say, never following
+ * the ground, and a line crossing it is gone round or refused, never cut.
  */
 final class StretchTests {
 
@@ -331,7 +330,7 @@ final class StretchTests {
     private static void cornerAtAnAnchor(GameTestHelper helper) {
         var player = started(helper, Direction.EAST);
         var anchor = START.east(3);
-        click(helper, player, anchor, true);
+        pressStretch(helper, player, anchor);
         var plan = accepted(helper, player, anchor.south(2), 6);
         if (plan == null) return;
         var planned = helper.getBlockState(anchor);
@@ -420,9 +419,9 @@ final class StretchTests {
 
             var player = started(helper, Direction.EAST, CROSSING_FIRST);
             press(player, 1);
-            click(helper, player, CROSSING_ANCHOR, true);
+            pressStretch(helper, player, CROSSING_ANCHOR);
             if (Stretches.storedOn(helper.getLevel(), player.getMainHandItem()).anchors().size() != 1) {
-                helper.fail("the sneak-click past the line stored no anchor", CROSSING_ANCHOR);
+                helper.fail("the press past the line stored no anchor", CROSSING_ANCHOR);
             }
             press(player, -1);
             if (accepted(helper, player, CROSSING_FIRST.east(CROSSING_RISE.length - 1), CROSSING_RISE.length) == null) return;
@@ -463,7 +462,7 @@ final class StretchTests {
             helper.fail("a stretch past a short line was planned as " + (plan == null ? "nothing" : plan.refusal()), across);
             return;
         }
-        click(helper, player, START.east(6), false);
+        click(helper, player, START.east(6));
         untouched(helper, line);
         level(helper, plan);
         for (var pos : List.of(START, START.east(6))) {
@@ -530,7 +529,7 @@ final class StretchTests {
         lineSouthAcross(helper, anchor, 1);
         Map<BlockPos, BlockState> line = lineOf(helper, anchor, 1);
         var player = started(helper, Direction.EAST);
-        click(helper, player, anchor, true);
+        pressStretch(helper, player, anchor);
         var end = anchor.east(3);
         var plan = planOf(helper, player, end);
         var expected = new Refusal.At(BeltRefusal.CROSSES_A_LINE, helper.absolutePos(anchor));
@@ -602,13 +601,12 @@ final class StretchTests {
         return started(helper, look, START);
     }
 
-    /** A survival player on the stretch's line holding tier-1 tiles, who has the Stretch on and has sneak-clicked a start at {@code start} looking {@code look}. */
+    /** A survival player on the stretch's line holding tier-1 tiles, who has pressed the Stretch's key for a start at {@code start} looking {@code look}. */
     static ListeningPlayer started(GameTestHelper helper, Direction look, BlockPos start) {
         var player = new ListeningPlayer(helper, new BlockPos(0, 1, start.getZ()));
-        StretchToggle.set(player, true);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ItemContent.tileFor(BeltTier.BELT), TILES));
         player.setYRot(look.toYRot());
-        click(helper, player, start, true);
+        pressStretch(helper, player, start);
         return player;
     }
 
@@ -624,7 +622,7 @@ final class StretchTests {
         }
         var tile = ItemContent.tileFor(BeltTier.BELT);
         int before = count(player, tile);
-        click(helper, player, end, false);
+        click(helper, player, end);
         for (PlacementPlan.Placed placed : plan.blocks()) {
             BlockState now = helper.getLevel().getBlockState(placed.pos());
             if (!now.equals(placed.state())) {
@@ -657,7 +655,7 @@ final class StretchTests {
         Map<Item, Integer> carried = inventory(player);
         var stored = player.getMainHandItem().getComponents();
         player.heard.clear();
-        click(helper, player, end, false);
+        click(helper, player, end);
 
         Map<BlockPos, BlockState> after = world(helper);
         List<BlockPos> changed = before.keySet().stream().filter(pos -> before.get(pos) != after.get(pos)).toList();
@@ -678,10 +676,13 @@ final class StretchTests {
     }
 
     /** A click on the top of the block under {@code at}, as the player's own goes through the game. */
-    static void click(GameTestHelper helper, ListeningPlayer player, BlockPos at, boolean sneaking) {
-        player.setShiftKeyDown(sneaking);
+    static void click(GameTestHelper helper, ListeningPlayer player, BlockPos at) {
         player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, at.below()));
-        player.setShiftKeyDown(false);
+    }
+
+    /** A press of the Stretch's key aimed as {@link #click} is: it stores the start, or an anchor once one is stored. */
+    private static void pressStretch(GameTestHelper helper, ListeningPlayer player, BlockPos at) {
+        Stretches.press(player, hit(helper, at.below()));
     }
 
     private static BlockHitResult hit(GameTestHelper helper, BlockPos ground) {
